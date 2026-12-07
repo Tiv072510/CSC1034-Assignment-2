@@ -7,6 +7,7 @@ class Question:
         self.marks_per_answer = marks_per_answer
         self.topic = topic
         self.last_attempt = last_attempt
+
     def get_text(self):
         return self.text
     def get_options(self):
@@ -19,6 +20,7 @@ class Question:
         return self.topic
     def get_last_attempt(self):
         return self.last_attempt
+
     def __str__(self):
         return f"Question(text={self.text}, options={self.options}, answers={self.answers}, marks_per_answer={self.marks_per_answer}, topic={self.topic}, last_attempt={self.last_attempt})"
     def __repr__(self):

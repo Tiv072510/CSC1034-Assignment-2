@@ -1,12 +1,20 @@
 class QuestionManager:
-    def __init__(self, questions=None):
-        pass
+    defaultTopicMarks = 100
+    def __init__(self, questions=None, maxTopicMarks = defaultTopicMarks):
+        if questions is None:
+            self.questions = []
+        else:
+            self.questions = list(questions)
+        self.max_marks_per_topic = maxTopicMarks
+
     def get_questions(self):
-        pass
+        return self.questions
+
     def __str__(self):
         pass
     def __repr__(self):
         pass
+
     def add_question(self, question):
         pass
     def remove_question(self, question):
