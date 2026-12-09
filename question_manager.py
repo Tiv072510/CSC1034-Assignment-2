@@ -13,7 +13,7 @@ class QuestionManager:
     def __str__(self):
         return f"QuestionManager(total_questions={len(self.questions)})"
     def __repr__(self):
-        return f"QuestionManager(questions={self.questions!r}, " f"max_marks_per_topic={self.max_marks_per_topic!r})"
+        return f"QuestionManager(questions={self.questions!r}, " f"maxTopicMarks={self.maxTopicMarks!r})"
 
     def add_question(self, question):
         pass
