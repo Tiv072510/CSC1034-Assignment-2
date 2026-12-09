@@ -5,13 +5,13 @@ class QuestionManager:
             self.questions = []
         else:
             self.questions = list(questions)
-        self.max_marks_per_topic = maxTopicMarks
+        self.maxTopicMarks = maxTopicMarks
 
     def get_questions(self):
         return self.questions
 
     def __str__(self):
-        return f"QuestionManager(total_questions={len(self.questions)})"
+        return f"QuestionManager(totalQuestions={len(self.questions)})"
     def __repr__(self):
         return f"QuestionManager(questions={self.questions!r}, " f"maxTopicMarks={self.maxTopicMarks!r})"
 
