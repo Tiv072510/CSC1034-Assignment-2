@@ -51,9 +51,17 @@ class QuestionManager:
         return matchList
 
     def get_questions_by_topic_and_last_attempt(self, topic, last_attempt):
-        pass
+        matchList = []
+        for question in self.questions:
+            if topic == question.get_topic() and question.get_last_attempt() == last_attempt:
+                matchList.append(question)
+        return matchList
     def get_category_count_per_topic(self):
-        pass
+        counts = {}
+        for question in self.questions:
+            topic = question.topic
+            counts[topic] = counts.get(topic, 0) + 1
+        return counts
     def get_total_marks_per_topic(self, topics):
         pass
     def get_last_attempt_count_per_topic(self):

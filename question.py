@@ -1,6 +1,5 @@
 class Question:
-    def __init__(self, text, options, answers, marks_per_answer, topic,
-    last_attempt):
+    def __init__(self, text, options, answers, marks_per_answer, topic, last_attempt):
         self.text = text
         self.options = options
         self.answers = answers
