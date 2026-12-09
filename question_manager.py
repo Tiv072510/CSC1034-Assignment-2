@@ -38,9 +38,17 @@ class QuestionManager:
             print("ERROR: Question not found.")
 
     def search_by_text(self, text):
-        pass
+        matchList = []
+        for question in self.questions:
+            if question.get_text() == text:
+                matchList.append(question)
+        return matchList
     def search_by_total_marks(self, total_marks):
-        pass
+        matchList = []
+        for question in self.questions:
+            if question.get_total_marks() == total_marks:
+                matchList.append(question)
+        return matchList
 
     def get_questions_by_topic_and_last_attempt(self, topic, last_attempt):
         pass
