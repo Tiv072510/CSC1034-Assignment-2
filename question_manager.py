@@ -1,5 +1,7 @@
-from question import Question
 import csv
+
+import question
+
 
 class QuestionManager:
     def __init__(self, questions=None):
@@ -63,12 +65,44 @@ class QuestionManager:
             counts[topic] = counts.get(topic, 0) + 1
         return counts
     def get_total_marks_per_topic(self, topics):
-        pass
+        markTotals = {}
+        for topic in topics:
+            markTotals[topic] = 0
+        for question in self.questions:
+            markTotals[question.get_topic()] += question.get_total_marks()
+        return markTotals
     def get_last_attempt_count_per_topic(self):
-        pass
+        attemptCounts = {}
+        for question in self.questions:
+            topic = question.get_topic()
+            attempt = question.get_last_attempt()
+            if topic not in attemptCounts:
+                attemptCounts[topic] = {}
+            attemptCounts[topic][attempt] = attemptCounts[topic].get(attempt, 0) + 1
+        return attemptCounts
 
     def load_from_file(self, file_name):
-        pass
+        with open(file_name, newline="") as file:
+            for row in csv.DictReader(file):
+                try:
+                    if None in row or None in row.values():
+                        raise ValueError("ERROR: Invalid csv file.")
+                    options = {"a": row["option_a"], "b": row["option_b"], "c": row["option_c"], "d": row["option_d"]}
+                    answers = set()
+                    for answer in row["answers"].split(","):
+                        answers.add(answer.strip())
+                    last_text = row["last_attempt"].strip().lower()
+                    if last_text != "true" and last_text != "false":
+                        raise ValueError("ERROR: Last attempt must be true or false.")
+                    self.add_question(question.Question(row["text"], options, answers, int(row["marks_per_answer"]), row["topic"], last_text == "true"))
+                except (KeyError, ValueError) as error:
+                    raise ValueError("ERROR: Invalid row: " + str(error))
 
     def save_to_file(self, file_name):
-        pass
+        with open(file_name, "w", newline="") as file:
+            writer = csv.writer(file)
+            writer.writerow(["text", "option_a", "option_b", "option_c", "option_d", "answers", "marks_per_answer", "topic", "last_attempt"])
+            for question in self.questions:
+                options = question.get_options()
+                answers = ",".join(sorted(question.get_answers()))
+                writer.writerow([question.get_text(), options["a"], options["b"], options["c"], options["d"], answers, question.Question.get_marks_per_answer(), question.Question.get_topic(), question.get_last_attempt()])
