@@ -6,7 +6,7 @@ class Question:
         if not isinstance(options, dict) or set(options) != {"a", "b", "c", "d"}:
             raise ValueError("ERROR: Options must fall under keys a, b, c or d.")
         if not isinstance(answers, set) or not answers or not answers <= set(options):
-            raise ValueError("ERROR: Answers cannot leave any option key empty.")
+            raise ValueError("ERROR: Answers must correspond to options.")
         if marks_per_answer < 1 or marks_per_answer > 5:
             raise ValueError("ERROR: Marks per answer must be between 1 and 5.")
         if not isinstance(topic, str) or not topic.strip():
